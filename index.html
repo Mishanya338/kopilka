@@ -67,7 +67,7 @@ input:focus{border-color:var(--ice);box-shadow:0 0 0 4px rgba(111,227,255,.12)}
 .spin{display:inline-block;animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
 .ref{background:rgba(255,255,255,.09);border:1px solid var(--line);color:#fff;border-radius:12px;padding:8px 12px;font:700 13px Manrope,sans-serif}
 .gift small{display:block;font-size:11px;color:rgba(238,242,255,.5);font-weight:600;margin-top:3px}
-.mt{margin-top:10px}
+.mt{margin-top:10px}.pal{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 2px;-webkit-overflow-scrolling:touch}.sw2{width:30px;height:30px;flex:none;border-radius:50%;border:2.5px solid transparent;box-shadow:0 0 0 1px rgba(255,255,255,.18);padding:0}.sw2.on{border-color:#fff;transform:scale(1.12)}
 /* кристалл GRAM */
 .gm{width:18px;height:18px;flex:none;vertical-align:-3px;margin-right:7px}
 .ti{width:16px;height:16px}
@@ -83,6 +83,7 @@ input:focus{border-color:var(--ice);box-shadow:0 0 0 4px rgba(111,227,255,.12)}
 .conv{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
 .conv span{background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:14px;padding:7px 11px;font-weight:700;font-size:14px}
 select{width:100%;font:700 15px Manrope,sans-serif;color:#fff;background:rgba(0,0,0,.3);border:1.5px solid var(--line);border-radius:16px;padding:13px 12px;outline:0;appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,#9fb4ff 50%),linear-gradient(135deg,#9fb4ff 50%,transparent 50%);background-position:calc(100% - 20px) 55%,calc(100% - 14px) 55%;background-size:6px 6px;background-repeat:no-repeat}
+#mb{font:700 15px Manrope,sans-serif;padding:13px 12px;border-radius:16px}
 select:disabled{opacity:.45}select option{background:#0c1230;color:#fff}
 .fl{display:flex;flex-direction:column;gap:10px}.bdr{display:flex;align-items:center;gap:10px}.dot{width:30px;height:30px;border-radius:50%;flex:none;border:2px solid var(--line);background:#222}
 .lot{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.lot:last-child{border-bottom:0}
@@ -167,10 +168,11 @@ select:disabled{opacity:.45}select option{background:#0c1230;color:#fff}
     <div class="fl mt">
       <select id="mc"><option value="">NFT: любая</option></select>
       <select id="mm" disabled><option value="">Модель: сначала выберите NFT</option></select>
-      <div class="bdr"><span class="dot" id="mdot"></span><select id="mb"><option value="">Фон: любой</option></select></div>
+      <div class="bdr"><span class="dot" id="mdot"></span><input id="mb" type="text" list="mbl" placeholder="Фон: любой (выберите или впишите)" autocomplete="off"><datalist id="mbl"></datalist></div>
+      <div class="pal" id="mpal"></div>
       <button class="go" id="mgo">Найти</button>
     </div>
-    <div class="sm" id="mhint">Выберите NFT, или фон, или всё вместе. Поиск только по фону проверяет самые популярные коллекции.</div>
+    <div class="sm" id="mhint">Выберите NFT, или фон, или всё вместе. Название фона можно вписать вручную, например Shamrock Green. Поиск только по фону проверяет самые популярные коллекции.</div>
     <div class="msg" id="mmsg" style="overflow-wrap:anywhere"></div>
     <button class="ref mt" id="mdiag">Диагностика</button>
   </div>
@@ -200,7 +202,7 @@ select:disabled{opacity:.45}select option{background:#0c1230;color:#fff}
 
 <script>
 /* Адрес вашего сервера (после установки server.js). Пока пусто — работает ручной режим. Пример: 'https://kopilka.onrender.com' */
-const API_URL='https://kopilka.mihaildavidovic2000.workers.dev'; /* ← ВСТАВЬТЕ СЮДА АДРЕС ВАШЕГО ВОРКЕРА, например 'https://kopilka.xxx.workers.dev' */
+const API_URL='https://kopilka.mihaildavidovic2000.workers.dev';
 
 const tg=window.Telegram&&Telegram.WebApp;
 if(tg){try{tg.ready();tg.expand();tg.setHeaderColor('#060a1c');tg.setBackgroundColor('#060a1c')}catch(e){}}
@@ -317,30 +319,37 @@ const slugOf=t=>String(t||'').toLowerCase().replace(/[^a-z0-9]/g,'');
 async function mapi(body){
   const r=await fetch(API_URL+'/api/market',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({initData:tg?tg.initData:''},body))});
   const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||('HTTP '+r.status));return j}
+const FALLBACK_BD=[{name:'Onyx Black',color:'#2b2b2e'},{name:'Shamrock Green',color:'#2e8b57'},{name:'Pure Gold',color:'#d4af37'},{name:'Cobalt Blue',color:'#0047ab'},{name:'Midnight Blue',color:'#191970'},{name:'Electric Purple',color:'#bf00ff'},{name:'Jade Green',color:'#00a86b'},{name:'Black',color:'#111114'},{name:'Amber',color:'#ffbf00'},{name:'Azure Blue',color:'#1f78d1'},{name:'Burgundy',color:'#800020'},{name:'Cappuccino',color:'#a0785a'},{name:'Caramel',color:'#c68e45'},{name:'Carmine',color:'#960018'},{name:'Chocolate',color:'#5c3317'},{name:'Copper',color:'#b87333'},{name:'Coral Red',color:'#ff4040'},{name:'Cyberpunk',color:'#ff2a9d'},{name:'Emerald',color:'#50c878'},{name:'Fandango',color:'#b53389'},{name:'French Blue',color:'#0072bb'},{name:'Gunmetal',color:'#2a3439'},{name:'Ivory White',color:'#f2efe3'},{name:'Lavender',color:'#b497d6'},{name:'Mint Green',color:'#7fd9a0'},{name:'Navy Blue',color:'#0a1f5c'},{name:'Neon Blue',color:'#1f51ff'},{name:'Old Gold',color:'#cfb53b'},{name:'Pine Green',color:'#01796f'},{name:'Platinum',color:'#c9cdd4'},{name:'Raspberry',color:'#e30b5c'},{name:'Ruby',color:'#c4132f'},{name:'Sapphire',color:'#0f52ba'},{name:'Satin Gold',color:'#cba135'},{name:'Sky Blue',color:'#6cb4ee'},{name:'Steel Grey',color:'#71797e'},{name:'Strawberry',color:'#fc5a8d'},{name:'Tomato',color:'#ff6347'},{name:'Turquoise',color:'#30d5c8'},{name:'Ultramarine',color:'#3f00ff'}];
+const colorOf=n=>{n=String(n||'').trim().toLowerCase();const x=[].concat(MK.tr?MK.tr.backdrops:[],MK.bd,FALLBACK_BD).find(b=>b.color&&b.name.toLowerCase()===n);return x?x.color:''};
+function setDot(){const v=$('mb').value.trim().toLowerCase();$('mdot').style.background=colorOf(v)||'#222';document.querySelectorAll('#mpal .sw2').forEach(b=>b.classList.toggle('on',b.title.toLowerCase()===v))}
+function fillBd(list){const L=list&&list.length?list:FALLBACK_BD,dl=$('mbl'),pal=$('mpal');dl.innerHTML='';pal.innerHTML='';
+  L.forEach(x=>{const o=document.createElement('option');o.value=x.name;dl.appendChild(o);const c=x.color||colorOf(x.name);
+    if(c){const b=document.createElement('button');b.className='sw2';b.title=x.name;b.style.background=c;b.onclick=()=>{$('mb').value=x.name;setDot()};pal.appendChild(b)}});setDot()}
+fillBd();
 const mhint=t=>{$('mhint').textContent=t};
 function fillSel(sel,list,first){sel.innerHTML='';const o=document.createElement('option');o.value='';o.textContent=first;sel.appendChild(o);
   list.forEach(x=>{const e=document.createElement('option');e.value=x.value||x.name;e.textContent=x.label||x.name;sel.appendChild(e)})}
 async function mkInit(){
   if(MK.inited)return;
   if(!API_URL){mhint('Сервер не подключён: вставьте адрес воркера в API_URL.');return}
-  try{mhint('Загружаю список NFT…');const j=await mapi({op:'collections'});MK.colls=j.items||[];
+  try{mhint('Загружаю список NFT…');const j=await mapi({op:'collections'});if(!j.items)throw new Error('воркер без кода маркета, обновите worker.js');MK.colls=j.items;
     fillSel($('mc'),MK.colls.map(c=>({value:c.key,name:c.name})),'NFT: любая');
-    if(MK.colls[0]){const t=await mapi({op:'traits',coll:MK.colls[0].key});MK.bd=t.backdrops||[];fillSel($('mb'),MK.bd,'Фон: любой')}
+    if(MK.colls[0]){const t=await mapi({op:'traits',coll:MK.colls[0].key});MK.bd=t.backdrops||[];fillBd(MK.bd)}
     MK.inited=true;mhint('Выберите NFT, или фон, или всё вместе. Поиск только по фону проверяет самые популярные коллекции.')}
   catch(e){mhint(/giftsniper key/.test(e.message)?'Ключ GiftSniper не добавлен в Cloudflare (секрет GIFTSNIPER_KEY).':'Не удалось загрузить: '+e.message)}}
 $('mc').onchange=async()=>{const k=$('mc').value,m=$('mm');MK.tr=null;
-  if(!k){m.disabled=true;fillSel(m,[], 'Модель: сначала выберите NFT');fillSel($('mb'),MK.bd,'Фон: любой');return}
+  if(!k){m.disabled=true;fillSel(m,[], 'Модель: сначала выберите NFT');fillBd(MK.bd);return}
   m.disabled=true;fillSel(m,[],'Загружаю…');
-  try{const t=await mapi({op:'traits',coll:k});MK.tr=t;fillSel(m,t.models||[],'Модель: любая');m.disabled=false;fillSel($('mb'),t.backdrops&&t.backdrops.length?t.backdrops:MK.bd,'Фон: любой')}
+  try{const t=await mapi({op:'traits',coll:k});MK.tr=t;fillSel(m,t.models||[],'Модель: любая');m.disabled=false;fillBd(t.backdrops&&t.backdrops.length?t.backdrops:MK.bd)}
   catch(e){fillSel(m,[],'Модели не загрузились');mhint('Ошибка: '+e.message)}};
-$('mb').onchange=()=>{const n=$('mb').value,b=[].concat(MK.tr?MK.tr.backdrops:[],MK.bd).find(x=>x.name===n);$('mdot').style.background=b&&b.color?b.color:'#222'};
+$('mb').oninput=$('mb').onchange=setDot;
 document.querySelectorAll('#msort .chip').forEach(b=>b.onclick=()=>{MK.sort=b.dataset.s;document.querySelectorAll('#msort .chip').forEach(x=>x.classList.toggle('on',x===b));mkRender()});
 $('mdiag').onclick=async()=>{const o=$('mmsg');o.textContent='Проверяю…';
   if(!API_URL){o.textContent='В index.html не вписан адрес воркера (API_URL).';return}
-  try{const j=await mapi({op:'raw',path:'/collections',params:{}});o.textContent='Сервис ответил: '+JSON.stringify(j.raw).slice(0,300)}
+  try{const j=await mapi({op:'raw',path:'/collections',params:{}});o.textContent=j.raw===undefined?'Воркер ответил, но в нём нет кода маркета (старая версия). Обновите worker.js в Cloudflare. Ответ: '+JSON.stringify(j).slice(0,120):'Сервис ответил: '+JSON.stringify(j.raw).slice(0,300)}
   catch(e){o.textContent='Ошибка: '+e.message}};
 $('mgo').onclick=async()=>{
-  const coll=$('mc').value,model=$('mm').value,backdrop=$('mb').value;
+  const coll=$('mc').value,model=$('mm').value,backdrop=$('mb').value.trim();
   if(!coll&&!backdrop){shk($('mgo'));$('mmsg').textContent='Выберите NFT или фон';buzz('error');return}
   const res=$('mres');res.innerHTML='<div class="lbl" style="padding:12px 0"><span class="spin">⏳</span> Ищу по маркетам…</div>';
   try{const c=MK.colls.find(x=>x.key===coll);
@@ -357,7 +366,7 @@ function mkRender(){const res=$('mres');res.innerHTML='';
     const src=l.image||(l.num!=null&&l.coll?'https://nft.fragment.com/gift/'+slugOf(l.coll)+'-'+l.num+'.small.jpg':'');
     if(src){const i=document.createElement('img');i.loading='lazy';i.src=src;i.onerror=()=>{i.remove();im.innerHTML='<svg class="gm" style="width:26px;height:26px;margin:0"><use href="#gem"/></svg>'};im.appendChild(i)}else im.innerHTML='<svg class="gm" style="width:26px;height:26px;margin:0"><use href="#gem"/></svg>';
     const tx=document.createElement('div');tx.className='tx';tx.textContent=(l.coll||'NFT')+(l.num!=null?' #'+l.num:'');
-    const sm=document.createElement('small');sm.textContent=[l.model,l.backdrop].filter(Boolean).join(' · ');tx.appendChild(sm);
+    const sm=document.createElement('small');const bc=colorOf(l.backdrop);if(bc){const d2=document.createElement('i');d2.style.cssText='display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;background:'+bc;sm.appendChild(d2)}sm.append(document.createTextNode([l.model,l.backdrop].filter(Boolean).join(' · ')));tx.appendChild(sm);
     const mk=document.createElement('span');mk.className='mk '+l.market;mk.textContent=l.market||'маркет';tx.appendChild(mk);
     const pr=document.createElement('div');pr.className='pr';
     if(l.ton!=null){pr.textContent=f2(l.ton)+' GRAM';if(R.g){const s=document.createElement('small');s.textContent='≈ $'+f2(l.ton*R.g)+(rok()?' · '+f2(l.ton*R.g*R.byn)+' BYN':'');pr.appendChild(s)}}
