@@ -5,72 +5,102 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>Копилка</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
 <style>
-:root{--a:#ff3d9a;--b:#7c4dff;--c:#00e5ff;--g:#39ff9c}
+:root{--bg:#060a1c;--ice:#6fe3ff;--vio:#8f7dff;--rose:#ff7eb6;--g:#3dffa6;--line:rgba(255,255,255,.09);--tx:#eef2ff}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;min-height:100vh;font-family:-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff;background:#0a0618;padding:14px 14px 60px;overflow-x:hidden}
+body{margin:0;min-height:100vh;font-family:Manrope,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tx);background:var(--bg);padding:14px 14px 60px;overflow-x:hidden}
 .bg{position:fixed;inset:0;z-index:-1;overflow:hidden}
-.bg i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;animation:drift 12s ease-in-out infinite alternate}
-.bg i:nth-child(1){width:300px;height:300px;background:var(--b);top:-80px;left:-80px}
-.bg i:nth-child(2){width:260px;height:260px;background:var(--a);top:40%;right:-100px;animation-delay:-4s}
-.bg i:nth-child(3){width:280px;height:280px;background:var(--c);bottom:-100px;left:10%;animation-delay:-8s;opacity:.35}
-@keyframes drift{to{transform:translate(60px,-50px) scale(1.25)}}
-.card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:24px;padding:16px;margin-bottom:12px;backdrop-filter:blur(14px);animation:pop .55s cubic-bezier(.2,1.4,.4,1) both}
-.card:nth-child(2){animation-delay:.06s}.card:nth-child(3){animation-delay:.12s}.card:nth-child(4){animation-delay:.18s}
-@keyframes pop{from{opacity:0;transform:translateY(24px) scale(.94)}to{opacity:1;transform:none}}
-.tabs{position:relative;display:flex;background:rgba(255,255,255,.09);border-radius:20px;padding:4px;margin-bottom:12px}
-.tabs button{flex:1;z-index:1;background:none;border:0;color:#fff;font-size:14px;font-weight:800;padding:12px;opacity:.6;transition:.3s}
+.bg i{position:absolute;border-radius:50%;filter:blur(80px);animation:drift 14s ease-in-out infinite alternate}
+.bg i:nth-child(1){width:320px;height:320px;background:#2a4bff;opacity:.4;top:-120px;left:-100px}
+.bg i:nth-child(2){width:280px;height:280px;background:var(--vio);opacity:.28;top:45%;right:-120px;animation-delay:-5s}
+.bg i:nth-child(3){width:300px;height:300px;background:#00b8ff;opacity:.22;bottom:-130px;left:5%;animation-delay:-9s}
+@keyframes drift{to{transform:translate(50px,-40px) scale(1.2)}}
+.card{position:relative;background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.025));border:1px solid var(--line);border-radius:26px;padding:18px;margin-bottom:12px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.page.on .card{animation:rise .5s cubic-bezier(.2,.9,.3,1) both}
+.page.on .card:nth-child(2){animation-delay:.05s}.page.on .card:nth-child(3){animation-delay:.1s}.page.on .card:nth-child(4){animation-delay:.15s}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.tabs{position:relative;display:flex;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:22px;padding:4px;margin-bottom:12px}
+.tabs button{flex:1;z-index:1;display:flex;align-items:center;justify-content:center;gap:6px;background:none;border:0;color:#fff;font:700 14px Manrope,sans-serif;padding:12px 4px;opacity:.55;transition:opacity .3s}
 .tabs button.on{opacity:1}
-.ind{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/3);background:linear-gradient(135deg,var(--a),var(--b));border-radius:16px;box-shadow:0 0 24px rgba(255,61,154,.6);transition:transform .4s cubic-bezier(.4,1.6,.5,1)}
+.ind{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/3);background:linear-gradient(135deg,#3fb8ff,#7b6dff);border-radius:18px;box-shadow:0 6px 24px rgba(79,140,255,.5);transition:transform .45s cubic-bezier(.4,1.5,.5,1)}
 .page{display:none}.page.on{display:block}
-.lbl{opacity:.7;font-size:13px;font-weight:600}
-.big{font-size:44px;font-weight:900;letter-spacing:-1.5px;margin:6px 0;background:linear-gradient(90deg,#fff,var(--c),var(--a),#fff);background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
-@keyframes shine{to{background-position:300% 0}}
-.pig{display:inline-block;font-size:40px;animation:bob 2.4s ease-in-out infinite;-webkit-text-fill-color:initial}
-@keyframes bob{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-10px) rotate(8deg) scale(1.1)}}
-input{width:100%;font-size:24px;font-weight:800;color:#fff;background:rgba(0,0,0,.35);border:2px solid rgba(255,255,255,.14);border-radius:18px;padding:14px 16px;outline:0;transition:.25s}
-input:focus{border-color:var(--c);box-shadow:0 0 20px rgba(0,229,255,.35)}
+.lbl{color:rgba(238,242,255,.62);font-size:13px;font-weight:700}
+.big{font-family:Unbounded,Manrope,sans-serif;font-size:36px;font-weight:700;letter-spacing:-1px;margin:8px 0;color:#fff}
+.big small{font-size:15px;letter-spacing:0;color:var(--ice);margin-left:6px}
+.big.sh{background:linear-gradient(90deg,#fff,var(--ice),#fff);background-size:250%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:250% 0}}
+.pig{display:inline-block;font-size:34px;animation:bob 2.8s ease-in-out infinite;-webkit-text-fill-color:initial}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-7px) rotate(6deg)}}
+input{width:100%;font:800 22px Manrope,sans-serif;color:#fff;background:rgba(0,0,0,.3);border:1.5px solid var(--line);border-radius:18px;padding:14px 16px;outline:0;transition:.25s}
+input:focus{border-color:var(--ice);box-shadow:0 0 0 4px rgba(111,227,255,.12)}
 .seg{display:flex;gap:8px;margin:12px 0}
-.seg button{flex:1;padding:13px;border-radius:16px;border:2px solid rgba(255,255,255,.16);background:none;color:#fff;font-weight:800;font-size:15px;transition:.25s}
-.seg button:active{transform:scale(.94)}
-.seg button.in.on{background:linear-gradient(135deg,#00c27a,var(--g));color:#04210f;border-color:transparent;box-shadow:0 0 22px rgba(57,255,156,.5)}
-.seg button.out.on{background:linear-gradient(135deg,#ff3d6a,#ff8a3d);border-color:transparent;box-shadow:0 0 22px rgba(255,80,80,.5)}
+.seg button{flex:1;padding:13px;border-radius:16px;border:1.5px solid var(--line);background:rgba(255,255,255,.04);color:#fff;font:800 15px Manrope,sans-serif;transition:.25s}
+.seg button:active{transform:scale(.95)}
+.seg button.in.on{background:linear-gradient(135deg,#00c27a,var(--g));color:#032114;border-color:transparent;box-shadow:0 6px 22px rgba(61,255,166,.35)}
+.seg button.out.on{background:linear-gradient(135deg,#ff4d78,#ff8f4d);border-color:transparent;box-shadow:0 6px 22px rgba(255,90,90,.35)}
 .chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}
-.chip{padding:8px 13px;border-radius:22px;font-size:13px;font-weight:700;border:1.5px solid rgba(255,255,255,.2);background:rgba(255,255,255,.05);color:#fff;transition:.25s cubic-bezier(.3,1.6,.5,1)}
-.chip:active{transform:scale(.9)}
-.chip.on{background:#fff;color:#1a0b3b;transform:scale(1.08) rotate(-2deg);box-shadow:0 4px 18px rgba(255,255,255,.35)}
-.go{width:100%;padding:16px;border:0;border-radius:18px;font-size:17px;font-weight:900;color:#fff;background:linear-gradient(135deg,var(--b),var(--a),#ff8a3d);background-size:200%;animation:shine2 4s ease infinite;box-shadow:0 8px 26px rgba(124,77,255,.55);transition:transform .15s}
-@keyframes shine2{50%{background-position:100% 0}}
-.go:active{transform:scale(.95)}
+.chip{padding:8px 14px;border-radius:22px;font:700 13px Manrope,sans-serif;border:1.5px solid var(--line);background:rgba(255,255,255,.05);color:#fff;transition:.25s cubic-bezier(.3,1.6,.5,1)}
+.chip:active{transform:scale(.92)}
+.chip.on{background:#fff;color:#0c1230;border-color:#fff;box-shadow:0 4px 18px rgba(255,255,255,.25)}
+.go{width:100%;padding:16px;border:0;border-radius:18px;font:800 17px Manrope,sans-serif;color:#fff;background:linear-gradient(135deg,#3fb8ff,#7b6dff 60%,#a56bff);box-shadow:0 10px 28px rgba(95,110,255,.5);transition:transform .15s}
+.go:active{transform:scale(.96)}
 .shake{animation:sh .4s}
 @keyframes sh{25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}
-.msg{min-height:18px;font-size:13px;font-weight:600;color:#ff9b8c;margin-top:8px}
+.msg{min-height:18px;font-size:13px;font-weight:700;color:#ff9b8c;margin-top:8px}
 .dwrap{display:flex;align-items:center;gap:14px}
-.dwrap svg{width:150px;height:150px;flex:none;transform:rotate(-90deg);filter:drop-shadow(0 0 10px rgba(124,77,255,.5))}
+.dwrap svg{width:150px;height:150px;flex:none;transform:rotate(-90deg)}
 .dwrap circle{transition:stroke-dasharray 1s cubic-bezier(.3,1,.4,1)}
-.leg{flex:1;font-size:13px;font-weight:600}
-.leg div{display:flex;align-items:center;gap:7px;margin:4px 0;animation:pop .5s both}
-.leg i{width:11px;height:11px;border-radius:50%;flex:none;box-shadow:0 0 8px currentColor}
+.leg{flex:1;font-size:13px;font-weight:700}
+.leg div{display:flex;align-items:center;gap:7px;margin:5px 0}
+.leg i{width:10px;height:10px;border-radius:50%;flex:none}
 .leg b{margin-left:auto}
-.hist div,.gift{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:14px;font-weight:600;animation:pop .4s both}
+.hist div,.gift{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px;font-weight:700}
+.hist div:last-child,.gift:last-child{border-bottom:0}
 .pos{color:var(--g)}.neg{color:#ff8a78}
-.x{background:none;border:0;color:#fff;opacity:.5;font-size:18px;padding:0 4px}
+.x{background:none;border:0;color:#fff;opacity:.45;font-size:17px;padding:0 4px}
 .row{display:flex;gap:8px}.row input{font-size:16px}
 .p{position:fixed;font-size:26px;pointer-events:none;z-index:9;animation:fly 1.2s ease-out forwards}
 @keyframes fly{to{transform:translate(var(--dx),var(--dy)) rotate(540deg) scale(.6);opacity:0}}
-.sm{font-size:12px;opacity:.6;margin-top:8px;line-height:1.4}
-.sm2{display:inline-block;background:rgba(255,255,255,.1);border-radius:12px;padding:4px 10px;font-size:12px;font-weight:700}
+.sm{font-size:12px;color:rgba(238,242,255,.5);margin-top:10px;line-height:1.45;font-weight:600}
 .spin{display:inline-block;animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
-.ref{background:rgba(255,255,255,.12);border:0;color:#fff;border-radius:12px;padding:8px 12px;font-weight:700;font-size:13px}
-.gift small{display:block;font-size:11px;opacity:.55;font-weight:600;margin-top:2px}.ed{width:100%;display:flex;gap:6px;margin-top:8px}.ed input{font-size:15px;padding:9px 12px;border-radius:12px}.ed button{border:0;border-radius:12px;padding:0 12px;font-weight:800;background:rgba(255,255,255,.14);color:#fff}.pen{background:none;border:0;color:#fff;opacity:.6;font-size:15px;padding:0 6px}.mt{margin-top:10px}
+.ref{background:rgba(255,255,255,.09);border:1px solid var(--line);color:#fff;border-radius:12px;padding:8px 12px;font:700 13px Manrope,sans-serif}
+.gift small{display:block;font-size:11px;color:rgba(238,242,255,.5);font-weight:600;margin-top:3px}
+.mt{margin-top:10px}
+/* кристалл GRAM */
+.gm{width:18px;height:18px;flex:none;vertical-align:-3px;margin-right:7px}
+.ti{width:16px;height:16px}
+.hero{overflow:hidden}
+.hero .gemhero{position:absolute;right:10px;top:8px;width:104px;height:104px;animation:flt 4.5s ease-in-out infinite;filter:drop-shadow(0 12px 26px rgba(90,200,255,.5))}
+@keyframes flt{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-9px) rotate(3deg)}}
+.sw{animation:sweep 3.6s ease-in-out infinite}
+@keyframes sweep{0%,45%{transform:translateX(-70px)}100%{transform:translateX(150px)}}
+.spk{position:absolute;color:#cfeeff;font-size:13px;animation:tw 2.6s ease-in-out infinite;opacity:0}
+.spk:nth-of-type(1){right:112px;top:22px}.spk:nth-of-type(2){right:20px;top:92px;animation-delay:-.9s;font-size:10px}.spk:nth-of-type(3){right:96px;top:104px;animation-delay:-1.7s;font-size:9px}
+@keyframes tw{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:1;transform:scale(1.15)}}
+.hero .big{margin-top:22px;max-width:100%}
+.conv{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.conv span{background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:14px;padding:7px 11px;font-weight:700;font-size:14px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9fbff"/><stop offset="1" stop-color="#7fdcff"/></linearGradient>
+<linearGradient id="gB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5fd0ff"/><stop offset="1" stop-color="#3a7bff"/></linearGradient>
+<linearGradient id="gC" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a8dff"/><stop offset="1" stop-color="#2a3fd6"/></linearGradient>
+<linearGradient id="gD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fe9ff"/><stop offset="1" stop-color="#4f6bff"/></linearGradient>
+<linearGradient id="gE" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2f6bff"/><stop offset="1" stop-color="#6a4dff"/></linearGradient>
+<symbol id="gem" viewBox="0 0 100 100"><path d="M30 10H70L98 38 50 92 2 38Z" fill="url(#gB)"/><path d="M30 10H70L62 38H38Z" fill="url(#gA)"/><path d="M30 10 38 38H2Z" fill="url(#gD)"/><path d="M70 10 98 38H62Z" fill="url(#gC)"/><path d="M2 38H38L50 92Z" fill="url(#gE)"/><path d="M38 38H62L50 92Z" fill="url(#gD)"/><path d="M62 38H98L50 92Z" fill="url(#gC)"/></symbol>
+<clipPath id="gClip"><path d="M30 10H70L98 38 50 92 2 38Z"/></clipPath>
+</defs></svg>
 <div class="bg"><i></i><i></i><i></i></div>
-<div class="tabs"><div class="ind" id="ind"></div><button class="on" data-t="0">🐷 Копилка</button><button data-t="1">💎 Имущество</button><button data-t="2">🧮 Расчёты</button></div>
+<div class="tabs"><div class="ind" id="ind"></div><button class="on" data-t="0">Копилка</button><button data-t="1"><svg class="ti"><use href="#gem"/></svg>Имущество</button><button data-t="2">Расчёты</button></div>
 
 <div class="page on" id="p0">
-  <div class="card"><div class="lbl">СЕЙЧАС В КОПИЛКЕ</div><div class="big"><span class="pig">🐷</span> <span id="bal">0 р</span></div></div>
+  <div class="card"><div class="lbl">Сейчас в копилке</div><div class="big sh"><span class="pig">🐷</span> <span id="bal">0 р</span></div></div>
   <div class="card">
     <input id="amt" type="text" inputmode="decimal" placeholder="Сколько? в р">
     <div class="chips" style="margin:10px 0 0"><button class="chip q" data-q="10">+10</button><button class="chip q" data-q="50">+50</button><button class="chip q" data-q="100">+100</button><button class="chip q" data-q="500">+500</button></div>
@@ -84,18 +114,20 @@ input:focus{border-color:var(--c);box-shadow:0 0 20px rgba(0,229,255,.35)}
     <div class="seg" style="margin-top:0"><button class="out on" data-d="exp">Куда ушло</button><button class="in" data-d="inc">Откуда пришло</button></div>
     <div class="dwrap"><div style="position:relative;width:150px;height:150px;flex:none"><svg viewBox="0 0 150 150" id="svg"></svg><div id="dc" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:900;font-size:15px;padding:30px"></div></div><div class="leg" id="leg"></div></div>
   </div>
-  <div class="card"><div class="lbl">ПОСЛЕДНИЕ ОПЕРАЦИИ</div><div class="hist" id="hist"></div></div>
+  <div class="card"><div class="lbl">Последние операции</div><div class="hist" id="hist"></div></div>
 </div>
 
 <div class="page" id="p1">
-  <div class="card">
-    <div class="lbl">ВСЁ МОЁ ИМУЩЕСТВО</div>
-    <div class="big">≈ <span id="tt">0</span> <span style="font-size:24px">GRAM</span></div>
-    <div style="font-size:16px;font-weight:700;line-height:1.8">≈ $<b id="tu">0</b><br>≈ <b id="tb">—</b> BYN<br>≈ <b id="tr">—</b> ₽<br>≈ <b id="ts">0</b> ⭐ звёзд</div>
+  <div class="card hero">
+    <svg class="gemhero" viewBox="0 0 100 100"><use href="#gem"/><g clip-path="url(#gClip)"><rect class="sw" x="-30" y="0" width="22" height="100" fill="#fff" opacity=".55" transform="skewX(-20)"/></g></svg>
+    <span class="spk">✦</span><span class="spk">✦</span><span class="spk">✦</span>
+    <div class="lbl">Всё моё имущество</div>
+    <div class="big">≈ <span id="tt">0</span><small>GRAM</small></div>
+    <div class="conv"><span>≈ $<b id="tu">0</b></span><span><b id="tb">—</b> BYN</span><span><b id="tr">—</b> ₽</span><span><b id="ts">0</b> ⭐</span></div>
     <div class="sm" id="rate">Курс загружается…</div>
   </div>
   <div class="card">
-    <div style="display:flex;justify-content:space-between;align-items:center"><div class="lbl" id="astat">🎁 Мои подарки</div><button class="ref" id="rf">↻ Обновить</button></div>
+    <div style="display:flex;justify-content:space-between;align-items:center"><div class="lbl" id="astat">Мои подарки</div><button class="ref" id="rf">↻ Обновить</button></div>
     <div id="gl"></div>
   </div>
   <div class="card" id="man" style="display:none">
@@ -107,13 +139,13 @@ input:focus{border-color:var(--c);box-shadow:0 0 20px rgba(0,229,255,.35)}
 
 <div class="page" id="p2">
   <div class="card">
-    <div class="lbl">КОНВЕРТЕР ВАЛЮТ</div>
+    <div class="lbl">Конвертер валют</div>
     <input id="cv" type="text" inputmode="decimal" placeholder="Сколько? например 100" class="mt">
     <div class="chips mt" id="cvc"></div>
     <div id="cvr"></div>
   </div>
   <div class="card">
-    <div class="lbl">ПРОДАЖА ПОДАРКА: СКОЛЬКО ПОЛУЧУ</div>
+    <div class="lbl">Продажа подарка: сколько получу</div>
     <input id="fa" type="text" inputmode="decimal" placeholder="Цена в GRAM" class="mt">
     <div class="lbl mt">Комиссия, %</div>
     <input id="fp" type="text" inputmode="decimal" value="10" class="mt">
@@ -125,10 +157,10 @@ input:focus{border-color:var(--c);box-shadow:0 0 20px rgba(0,229,255,.35)}
 
 <script>
 /* Адрес вашего сервера (после установки server.js). Пока пусто — работает ручной режим. Пример: 'https://kopilka.onrender.com' */
-const API_URL='https://kopilka.mihaildavidovic2000.workers.dev'; /* ← ВСТАВЬТЕ СЮДА АДРЕС ВАШЕГО ВОРКЕРА, например 'https://kopilka.xxx.workers.dev' */
+const API_URL=''; /* ← ВСТАВЬТЕ СЮДА АДРЕС ВАШЕГО ВОРКЕРА, например 'https://kopilka.xxx.workers.dev' */
 
 const tg=window.Telegram&&Telegram.WebApp;
-if(tg){try{tg.ready();tg.expand();tg.setHeaderColor('#0a0618');tg.setBackgroundColor('#0a0618')}catch(e){}}
+if(tg){try{tg.ready();tg.expand();tg.setHeaderColor('#060a1c');tg.setBackgroundColor('#060a1c')}catch(e){}}
 const cs=(tg&&tg.initData&&tg.CloudStorage)?tg.CloudStorage:null;
 const store={
   get:k=>new Promise(r=>{const l=()=>{try{return localStorage.getItem(k)}catch(e){return null}};
@@ -204,7 +236,7 @@ const row=(l,v,cls)=>{const d=document.createElement('div');d.className='gift';c
 
 /* ---- Имущество ---- */
 const gk=g=>g.n+'|'+(g.m||'');
-const pr=g=>O[gk(g)]>0?O[gk(g)]:(g.p!=null?g.p:(g.s&&R.g?g.s*STAR/R.g:0));
+const pr=g=>(g.p!=null?g.p:(g.s&&R.g?g.s*STAR/R.g:0));
 let tshown=0,editing=null;
 function renderGifts(){const total=G.reduce((a,g)=>a+pr(g)*(g.c||1),0),usd=total*R.g;
   const t0=tshown,s0=performance.now();(function s(t){const k=Math.min(1,(t-s0)/800),v=t0+(total-t0)*(1-Math.pow(1-k,3));
@@ -215,16 +247,11 @@ function renderGifts(){const total=G.reduce((a,g)=>a+pr(g)*(g.c||1),0),usd=total
   const l=$('gl');l.innerHTML='';if(!G.length){l.innerHTML='<div class="lbl" style="padding:12px 0">'+(API_URL?'Подарков не найдено':'Подарков пока нет')+'</div>';return}
   G.forEach((g,i)=>{const d=document.createElement('div');d.className='gift';d.style.flexWrap='wrap';
     const n=document.createElement('span'),r=document.createElement('span'),k=gk(g);
-    n.textContent='🎁 '+g.n+(g.m?' · '+g.m:'')+((g.c||1)>1?' ×'+g.c:'');
-    const sm=document.createElement('small');sm.textContent=O[k]>0?'цена модели (вручную): '+f2(O[k])+' GRAM за шт.':(g.m&&g.p!=null?'цена коллекции (минимальная): '+f2(g.p)+' GRAM за шт.':'');if(sm.textContent)n.appendChild(sm);
+    n.innerHTML='<svg class="gm"><use href="#gem"/></svg>';n.append(document.createTextNode(g.n+(g.m?' · '+g.m:'')+((g.c||1)>1?' ×'+g.c:'')));
+    const sm=document.createElement('small');sm.textContent=g.m&&g.p!=null?'минимальная цена коллекции: '+f2(g.p)+' GRAM за шт.':'';if(sm.textContent)n.appendChild(sm);
     const b=document.createElement('b');b.textContent=pr(g)>0?f2(pr(g)*(g.c||1))+' GRAM':'цена неизвестна';r.appendChild(b);
-    const pe=document.createElement('button');pe.className='pen';pe.textContent='✎';pe.onclick=()=>{editing=editing===k?null:k;renderGifts()};r.appendChild(pe);
     if(!auto){const x=document.createElement('button');x.className='x';x.textContent='✕';x.onclick=()=>{G.splice(i,1);save();renderGifts()};r.appendChild(x)}
     d.append(n,r);
-    if(editing===k){const e=document.createElement('div');e.className='ed';const inp=document.createElement('input');inp.type='text';inp.inputMode='decimal';inp.placeholder='Цена этой модели, GRAM за шт.';inp.value=O[k]>0?O[k]:'';
-      const ok=document.createElement('button');ok.textContent='OK';ok.onclick=()=>{const v=num(inp.value);if(v>0)O[k]=v;else delete O[k];store.set('mo',JSON.stringify(O));editing=null;renderGifts()};
-      const rs=document.createElement('button');rs.textContent='Сброс';rs.onclick=()=>{delete O[k];store.set('mo',JSON.stringify(O));editing=null;renderGifts()};
-      e.append(inp,ok,rs);d.appendChild(e)}
     l.appendChild(d)})}
 
 $('ga').onclick=()=>{const n=$('gn').value.trim(),p=num($('gp').value);
@@ -235,7 +262,7 @@ async function loadAuto(){
   if(!API_URL)return;const st=$('astat');st.innerHTML='<span class="spin">⏳</span> Смотрю ваш профиль…';
   try{const r=await fetch(API_URL+'/api/gifts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({initData:tg?tg.initData:''})});
     if(!r.ok)throw 0;const j=await r.json();G=(j.items||[]).map(x=>({n:x.name,m:x.model,p:x.gram,s:x.stars,c:x.count}));auto=true;
-    st.textContent='🎁 Найдено в профиле: '+G.reduce((a,g)=>a+(g.c||1),0);buzz('success')}
+    st.textContent='Найдено в профиле: '+G.reduce((a,g)=>a+(g.c||1),0);buzz('success')}
   catch(e){st.textContent='⚠️ Не удалось загрузить подарки с сервера'}
   renderGifts()}
 $('rf').onclick=()=>{auto=false;loadAuto();loadRate()};
@@ -272,8 +299,7 @@ async function loadRate(){
   try{const a=await store.get('pb');if(a)S=Object.assign(S,JSON.parse(a))}catch(e){}
   try{const a=await store.get('gf');if(a)G=JSON.parse(a)}catch(e){}
   try{const a=await store.get('rt');if(a){const x=JSON.parse(a);if(x.g)R=x}}catch(e){}
-  try{const a=await store.get('mo');if(a)O=JSON.parse(a)}catch(e){}
-  chips();renderBank();renderCalc();loadRate();setInterval(loadRate,300000);if(API_URL)loadAuto()})();
+    chips();renderBank();renderCalc();loadRate();setInterval(loadRate,300000);if(API_URL)loadAuto()})();
 </script>
 </body>
 </html>
