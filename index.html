@@ -171,6 +171,8 @@ select:disabled{opacity:.45}select option{background:#0c1230;color:#fff}
       <button class="go" id="mgo">Найти</button>
     </div>
     <div class="sm" id="mhint">Выберите NFT, или фон, или всё вместе. Поиск только по фону проверяет самые популярные коллекции.</div>
+    <div class="msg" id="mmsg" style="overflow-wrap:anywhere"></div>
+    <button class="ref mt" id="mdiag">Диагностика</button>
   </div>
   <div class="card">
     <div class="chips" id="msort" style="margin-bottom:6px"><button class="chip on" data-s="asc">Сначала дешёвые</button><button class="chip" data-s="desc">Сначала дорогие</button><button class="chip" data-s="new">Новые</button></div>
@@ -198,7 +200,7 @@ select:disabled{opacity:.45}select option{background:#0c1230;color:#fff}
 
 <script>
 /* Адрес вашего сервера (после установки server.js). Пока пусто — работает ручной режим. Пример: 'https://kopilka.onrender.com' */
-const API_URL='https://kopilka.mihaildavidovic2000.workers.dev'; /* ← ВСТАВЬТЕ СЮДА АДРЕС ВАШЕГО ВОРКЕРА, например 'https://kopilka.xxx.workers.dev' */
+const API_URL=''; /* ← ВСТАВЬТЕ СЮДА АДРЕС ВАШЕГО ВОРКЕРА, например 'https://kopilka.xxx.workers.dev' */
 
 const tg=window.Telegram&&Telegram.WebApp;
 if(tg){try{tg.ready();tg.expand();tg.setHeaderColor('#060a1c');tg.setBackgroundColor('#060a1c')}catch(e){}}
@@ -333,9 +335,13 @@ $('mc').onchange=async()=>{const k=$('mc').value,m=$('mm');MK.tr=null;
   catch(e){fillSel(m,[],'Модели не загрузились');mhint('Ошибка: '+e.message)}};
 $('mb').onchange=()=>{const n=$('mb').value,b=[].concat(MK.tr?MK.tr.backdrops:[],MK.bd).find(x=>x.name===n);$('mdot').style.background=b&&b.color?b.color:'#222'};
 document.querySelectorAll('#msort .chip').forEach(b=>b.onclick=()=>{MK.sort=b.dataset.s;document.querySelectorAll('#msort .chip').forEach(x=>x.classList.toggle('on',x===b));mkRender()});
+$('mdiag').onclick=async()=>{const o=$('mmsg');o.textContent='Проверяю…';
+  if(!API_URL){o.textContent='В index.html не вписан адрес воркера (API_URL).';return}
+  try{const j=await mapi({op:'raw',path:'/collections',params:{}});o.textContent='Сервис ответил: '+JSON.stringify(j.raw).slice(0,300)}
+  catch(e){o.textContent='Ошибка: '+e.message}};
 $('mgo').onclick=async()=>{
   const coll=$('mc').value,model=$('mm').value,backdrop=$('mb').value;
-  if(!coll&&!backdrop){shk($('mgo'));mhint('Выберите NFT или фон');buzz('error');return}
+  if(!coll&&!backdrop){shk($('mgo'));$('mmsg').textContent='Выберите NFT или фон';buzz('error');return}
   const res=$('mres');res.innerHTML='<div class="lbl" style="padding:12px 0"><span class="spin">⏳</span> Ищу по маркетам…</div>';
   try{const c=MK.colls.find(x=>x.key===coll);
     const j=await mapi({op:'search',coll,collName:c?c.name:'',model,backdrop,sort:MK.sort});MK.items=j.items||[];mkRender();buzz('success')}
