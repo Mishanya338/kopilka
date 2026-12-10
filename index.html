@@ -19,20 +19,14 @@ body{margin:0;min-height:100vh;font-family:-apple-system,"Segoe UI",Roboto,sans-
 .card:nth-child(2){animation-delay:.06s}.card:nth-child(3){animation-delay:.12s}.card:nth-child(4){animation-delay:.18s}
 @keyframes pop{from{opacity:0;transform:translateY(24px) scale(.94)}to{opacity:1;transform:none}}
 .tabs{position:relative;display:flex;background:rgba(255,255,255,.09);border-radius:20px;padding:4px;margin-bottom:12px}
-.tabs button{flex:1;z-index:1;background:none;border:0;color:#fff;font-size:15px;font-weight:800;padding:12px;opacity:.6;transition:.3s}
+.tabs button{flex:1;z-index:1;background:none;border:0;color:#fff;font-size:14px;font-weight:800;padding:12px;opacity:.6;transition:.3s}
 .tabs button.on{opacity:1}
-.ind{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);background:linear-gradient(135deg,var(--a),var(--b));border-radius:16px;box-shadow:0 0 24px rgba(255,61,154,.6);transition:transform .4s cubic-bezier(.4,1.6,.5,1)}
+.ind{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/3);background:linear-gradient(135deg,var(--a),var(--b));border-radius:16px;box-shadow:0 0 24px rgba(255,61,154,.6);transition:transform .4s cubic-bezier(.4,1.6,.5,1)}
 .page{display:none}.page.on{display:block}
 .lbl{opacity:.7;font-size:13px;font-weight:600}
-.big{font-size:50px;font-weight:900;letter-spacing:-1.5px;margin:6px 0;background:linear-gradient(90deg,#fff,var(--c),var(--a),#fff);background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+.big{font-size:44px;font-weight:900;letter-spacing:-1.5px;margin:6px 0;background:linear-gradient(90deg,#fff,var(--c),var(--a),#fff);background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
 @keyframes shine{to{background-position:300% 0}}
-.gem{position:relative;display:inline-block;perspective:500px;margin-bottom:4px}
-.gem svg{width:76px;height:76px;display:block;animation:spin 3.2s linear infinite;filter:drop-shadow(0 0 14px rgba(0,229,255,.8))}
-.gem.s svg{width:56px;height:56px}
-@keyframes spin{to{transform:rotateY(360deg)}}
-.gem b{position:absolute;font-size:16px;color:#fff;animation:tw 1.8s ease-in-out infinite;text-shadow:0 0 8px #fff}
-.gem b:nth-of-type(1){top:-2px;right:-8px}.gem b:nth-of-type(2){bottom:6px;left:-10px;animation-delay:.9s;font-size:12px}
-@keyframes tw{0%,100%{opacity:0;transform:scale(.3)}50%{opacity:1;transform:scale(1.2) rotate(30deg)}}
+.pig{display:inline-block;font-size:40px;animation:bob 2.4s ease-in-out infinite;-webkit-text-fill-color:initial}
 @keyframes bob{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-10px) rotate(8deg) scale(1.1)}}
 input{width:100%;font-size:24px;font-weight:800;color:#fff;background:rgba(0,0,0,.35);border:2px solid rgba(255,255,255,.14);border-radius:18px;padding:14px 16px;outline:0;transition:.25s}
 input:focus{border-color:var(--c);box-shadow:0 0 20px rgba(0,229,255,.35)}
@@ -51,10 +45,10 @@ input:focus{border-color:var(--c);box-shadow:0 0 20px rgba(0,229,255,.35)}
 .shake{animation:sh .4s}
 @keyframes sh{25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}
 .msg{min-height:18px;font-size:13px;font-weight:600;color:#ff9b8c;margin-top:8px}
-.dwrap{display:flex;flex-direction:column;align-items:center;gap:14px}
-.dwrap svg{width:230px;height:230px;flex:none;transform:rotate(-90deg);filter:drop-shadow(0 0 10px rgba(124,77,255,.5))}
+.dwrap{display:flex;align-items:center;gap:14px}
+.dwrap svg{width:150px;height:150px;flex:none;transform:rotate(-90deg);filter:drop-shadow(0 0 10px rgba(124,77,255,.5))}
 .dwrap circle{transition:stroke-dasharray 1s cubic-bezier(.3,1,.4,1)}
-.leg{width:100%;font-size:14px;font-weight:600}
+.leg{flex:1;font-size:13px;font-weight:600}
 .leg div{display:flex;align-items:center;gap:7px;margin:4px 0;animation:pop .5s both}
 .leg i{width:11px;height:11px;border-radius:50%;flex:none;box-shadow:0 0 8px currentColor}
 .leg b{margin-left:auto}
@@ -68,15 +62,15 @@ input:focus{border-color:var(--c);box-shadow:0 0 20px rgba(0,229,255,.35)}
 .sm2{display:inline-block;background:rgba(255,255,255,.1);border-radius:12px;padding:4px 10px;font-size:12px;font-weight:700}
 .spin{display:inline-block;animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
 .ref{background:rgba(255,255,255,.12);border:0;color:#fff;border-radius:12px;padding:8px 12px;font-weight:700;font-size:13px}
+.gift small{display:block;font-size:11px;opacity:.55;font-weight:600;margin-top:2px}.ed{width:100%;display:flex;gap:6px;margin-top:8px}.ed input{font-size:15px;padding:9px 12px;border-radius:12px}.ed button{border:0;border-radius:12px;padding:0 12px;font-weight:800;background:rgba(255,255,255,.14);color:#fff}.pen{background:none;border:0;color:#fff;opacity:.6;font-size:15px;padding:0 6px}.mt{margin-top:10px}
 </style>
 </head>
 <body>
 <div class="bg"><i></i><i></i><i></i></div>
-<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="gA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b7bff"/><stop offset="1" stop-color="#1b3fbf"/></linearGradient><linearGradient id="gB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#00e5ff"/><stop offset="1" stop-color="#2b7bff"/></linearGradient><linearGradient id="gC" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7c4dff"/><stop offset="1" stop-color="#3a2bbf"/></linearGradient></defs></svg>
-<div class="tabs"><div class="ind" id="ind"></div><button class="on" data-t="0">🐷 Копилка</button><button data-t="1">💎 Имущество</button></div>
+<div class="tabs"><div class="ind" id="ind"></div><button class="on" data-t="0">🐷 Копилка</button><button data-t="1">💎 Имущество</button><button data-t="2">🧮 Расчёты</button></div>
 
 <div class="page on" id="p0">
-  <div class="card" style="text-align:center"><span class="gem"><svg viewBox="0 0 64 64"><polygon points="20,8 44,8 38,22 26,22" fill="#d6fbff"/><polygon points="12,22 20,8 26,22" fill="#5ee7ff"/><polygon points="52,22 44,8 38,22" fill="#4da3ff"/><polygon points="12,22 26,22 32,58" fill="url(#gA)"/><polygon points="26,22 38,22 32,58" fill="url(#gB)"/><polygon points="38,22 52,22 32,58" fill="url(#gC)"/><polygon points="12,22 20,8 44,8 52,22 32,58" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.2" stroke-linejoin="round"/></svg><b>✦</b><b>✦</b></span><div class="lbl">В КОПИЛКЕ СЕЙЧАС</div><div class="big" id="bal">0 р</div></div>
+  <div class="card"><div class="lbl">СЕЙЧАС В КОПИЛКЕ</div><div class="big"><span class="pig">🐷</span> <span id="bal">0 р</span></div></div>
   <div class="card">
     <input id="amt" type="text" inputmode="decimal" placeholder="Сколько? в р">
     <div class="chips" style="margin:10px 0 0"><button class="chip q" data-q="10">+10</button><button class="chip q" data-q="50">+50</button><button class="chip q" data-q="100">+100</button><button class="chip q" data-q="500">+500</button></div>
@@ -88,17 +82,17 @@ input:focus{border-color:var(--c);box-shadow:0 0 20px rgba(0,229,255,.35)}
   </div>
   <div class="card">
     <div class="seg" style="margin-top:0"><button class="out on" data-d="exp">Куда ушло</button><button class="in" data-d="inc">Откуда пришло</button></div>
-    <div class="dwrap"><div style="position:relative;width:230px;height:230px;flex:none"><svg viewBox="0 0 150 150" id="svg"></svg><div id="dc" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:900;font-size:18px;padding:52px"></div></div><div class="leg" id="leg"></div></div>
+    <div class="dwrap"><div style="position:relative;width:150px;height:150px;flex:none"><svg viewBox="0 0 150 150" id="svg"></svg><div id="dc" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:900;font-size:15px;padding:30px"></div></div><div class="leg" id="leg"></div></div>
   </div>
   <div class="card"><div class="lbl">ПОСЛЕДНИЕ ОПЕРАЦИИ</div><div class="hist" id="hist"></div></div>
 </div>
 
 <div class="page" id="p1">
   <div class="card">
-    <div style="text-align:center"><span class="gem s"><svg viewBox="0 0 64 64"><polygon points="20,8 44,8 38,22 26,22" fill="#d6fbff"/><polygon points="12,22 20,8 26,22" fill="#5ee7ff"/><polygon points="52,22 44,8 38,22" fill="#4da3ff"/><polygon points="12,22 26,22 32,58" fill="url(#gA)"/><polygon points="26,22 38,22 32,58" fill="url(#gB)"/><polygon points="38,22 52,22 32,58" fill="url(#gC)"/><polygon points="12,22 20,8 44,8 52,22 32,58" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.2" stroke-linejoin="round"/></svg><b>✦</b><b>✦</b></span><div class="lbl">ВСЁ МОЁ ИМУЩЕСТВО</div>
+    <div class="lbl">ВСЁ МОЁ ИМУЩЕСТВО</div>
     <div class="big">≈ <span id="tt">0</span> <span style="font-size:24px">GRAM</span></div>
-    <div style="font-size:17px;font-weight:700;line-height:1.9">≈ <b id="tu">—</b> в долларах<br>≈ <b id="tb">—</b> белорусских<br>≈ <b id="tr">—</b> российских<br><span style="font-size:14px;opacity:.8">≈ <b id="ts">0</b> ⭐ звёзд</span></div></div>
-    <div class="sm" id="rate" style="text-align:center">Курс загружается…</div>
+    <div style="font-size:16px;font-weight:700;line-height:1.8">≈ $<b id="tu">0</b><br>≈ <b id="tb">—</b> BYN<br>≈ <b id="tr">—</b> ₽<br>≈ <b id="ts">0</b> ⭐ звёзд</div>
+    <div class="sm" id="rate">Курс загружается…</div>
   </div>
   <div class="card">
     <div style="display:flex;justify-content:space-between;align-items:center"><div class="lbl" id="astat">🎁 Мои подарки</div><button class="ref" id="rf">↻ Обновить</button></div>
@@ -111,24 +105,40 @@ input:focus{border-color:var(--c);box-shadow:0 0 20px rgba(0,229,255,.35)}
   </div>
 </div>
 
+<div class="page" id="p2">
+  <div class="card">
+    <div class="lbl">КОНВЕРТЕР ВАЛЮТ</div>
+    <input id="cv" type="text" inputmode="decimal" placeholder="Сколько? например 100" class="mt">
+    <div class="chips mt" id="cvc"></div>
+    <div id="cvr"></div>
+  </div>
+  <div class="card">
+    <div class="lbl">ПРОДАЖА ПОДАРКА: СКОЛЬКО ПОЛУЧУ</div>
+    <input id="fa" type="text" inputmode="decimal" placeholder="Цена в GRAM" class="mt">
+    <div class="lbl mt">Комиссия, %</div>
+    <input id="fp" type="text" inputmode="decimal" value="10" class="mt">
+    <div class="chips mt" id="fc"></div>
+    <div id="fr"></div>
+    <div class="sm">Укажите реальный процент комиссии площадки, где продаёте или переводите (Telegram, Fragment, маркет) — он может меняться.</div>
+  </div>
+</div>
+
 <script>
 /* Адрес вашего сервера (после установки server.js). Пока пусто — работает ручной режим. Пример: 'https://kopilka.onrender.com' */
-const API_URL='https://kopilka.mihaildavidovic2000.workers.dev';
+const API_URL=''; /* ← ВСТАВЬТЕ СЮДА АДРЕС ВАШЕГО ВОРКЕРА, например 'https://kopilka.xxx.workers.dev' */
 
 const tg=window.Telegram&&Telegram.WebApp;
 if(tg){try{tg.ready();tg.expand();tg.setHeaderColor('#0a0618');tg.setBackgroundColor('#0a0618')}catch(e){}}
-const uid=(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user)?String(tg.initDataUnsafe.user.id):'guest';
 const cs=(tg&&tg.initData&&tg.CloudStorage)?tg.CloudStorage:null;
-const lk=k=>uid+':'+k;
 const store={
-  get:k=>new Promise(r=>{const l=()=>{try{return localStorage.getItem(lk(k))}catch(e){return null}};
-    if(!cs)return r(l());let d=0;const t=setTimeout(()=>{if(!d){d=1;r(l())}},4000);
-    cs.getItem(k,(e,v)=>{if(d)return;d=1;clearTimeout(t);r(e?l():(v?v:null))})}),
-  set:(k,v)=>{try{localStorage.setItem(lk(k),v)}catch(e){}if(cs)cs.setItem(k,v,()=>{})}
+  get:k=>new Promise(r=>{const l=()=>{try{return localStorage.getItem(k)}catch(e){return null}};
+    if(!cs)return r(l());let d=0;const t=setTimeout(()=>{if(!d){d=1;r(l())}},2500);
+    cs.getItem(k,(e,v)=>{if(d)return;d=1;clearTimeout(t);r((!e&&v)?v:l())})}),
+  set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}if(cs)cs.setItem(k,v,()=>{})}
 };
 const EXP=[['Еда','#ff9f43'],['Развлечения','#ff3d9a'],['Отдых и туризм','#39ff9c'],['Транспорт','#00e5ff'],['Покупки','#b388ff'],['Другое','#9aa3b8']];
 const INC=[['Зарплата','#39ff9c'],['Подработка','#00e5ff'],['Подарок','#ff3d9a'],['Другое','#9aa3b8']];
-let S={bal:0,inc:{},exp:{},hist:[]},G=[],R={usd:0,byn:0},mode='in',cat='Зарплата',dm='exp',shown=0,auto=false;
+let S={bal:0,inc:{},exp:{},hist:[]},G=[],R={g:0,byn:0,rub:0},O={},mode='in',cat='Зарплата',dm='exp',shown=0,auto=false;
 const $=id=>document.getElementById(id);
 const num=s=>{const n=parseFloat(String(s).replace(/\s/g,'').replace(',','.'));return isFinite(n)?n:NaN};
 const fmt=n=>(Math.round(n*100)/100).toLocaleString('ru-RU',{maximumFractionDigits:2})+' р';
@@ -180,24 +190,42 @@ document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{dm=b.dataset.d;d
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{const t=+b.dataset.t;
   document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
   $('ind').style.transform='translateX('+(t*100)+'%)';
-  $('p0').classList.toggle('on',t===0);$('p1').classList.toggle('on',t===1);if(t===0)donut();else{renderGifts();if(API_URL&&!auto)loadAuto()}});
+  $('p0').classList.toggle('on',t===0);$('p1').classList.toggle('on',t===1);$('p2').classList.toggle('on',t===2);if(t===0)donut();else{renderGifts();if(API_URL&&!auto)loadAuto()}});
+
+/* ---- Курсы и конвертация ---- */
+const STAR=0.013; /* цена 1 ⭐ в $ */
+const CUR=[['GRAM','GRAM'],['USD','$'],['BYN','BYN'],['RUB','₽'],['STAR','⭐']];
+const toUSD=(v,c)=>c==='GRAM'?v*R.g:c==='USD'?v:c==='BYN'?v/R.byn:c==='RUB'?v/R.rub:v*STAR;
+const fromUSD=(u,c)=>c==='GRAM'?u/R.g:c==='USD'?u:c==='BYN'?u*R.byn:c==='RUB'?u*R.rub:u/STAR;
+const f2=(n,d=2)=>n.toLocaleString('ru-RU',{maximumFractionDigits:d});
+const show=(v,c)=>c==='USD'?'$'+f2(v):c==='GRAM'?f2(v)+' GRAM':c==='BYN'?f2(v)+' BYN':c==='RUB'?f2(v)+' ₽':f2(v,0)+' ⭐';
+const rok=()=>R.g>0&&R.byn>0&&R.rub>0;
+const row=(l,v,cls)=>{const d=document.createElement('div');d.className='gift';const a=document.createElement('span'),b=document.createElement('b');a.textContent=l;b.textContent=v;if(cls)b.className=cls;d.append(a,b);return d};
 
 /* ---- Имущество ---- */
-let tshown=0;
-const pr=g=>g.p!=null?g.p:(g.s&&R.usd?g.s*0.013/R.usd:0);
-function renderGifts(){const total=G.reduce((a,g)=>a+pr(g)*(g.c||1),0),stars=R.usd?total*R.usd/0.013:0,byn=R.byn?total*R.byn:0;
+const gk=g=>g.n+'|'+(g.m||'');
+const pr=g=>O[gk(g)]>0?O[gk(g)]:(g.p!=null?g.p:(g.s&&R.g?g.s*STAR/R.g:0));
+let tshown=0,editing=null;
+function renderGifts(){const total=G.reduce((a,g)=>a+pr(g)*(g.c||1),0),usd=total*R.g;
   const t0=tshown,s0=performance.now();(function s(t){const k=Math.min(1,(t-s0)/800),v=t0+(total-t0)*(1-Math.pow(1-k,3));
-    $('tt').textContent=v.toLocaleString('ru-RU',{maximumFractionDigits:2});if(k<1)requestAnimationFrame(s);else tshown=total})(s0);
-  $('ts').textContent=R.usd?Math.round(stars).toLocaleString('ru-RU'):'—';
-  $('tb').textContent=R.byn?fmt(byn):'—';
-  $('tu').textContent=R.usd?'$'+(total*R.usd).toLocaleString('ru-RU',{maximumFractionDigits:2}):'—';
-  $('tr').textContent=R.rub?Math.round(total*R.rub).toLocaleString('ru-RU')+' ₽':'—';
+    $('tt').textContent=f2(v);if(k<1)requestAnimationFrame(s);else tshown=total})(s0);
+  $('tu').textContent=R.g?f2(usd):'—';$('tb').textContent=rok()?f2(fromUSD(usd,'BYN')):'—';
+  $('tr').textContent=rok()?f2(fromUSD(usd,'RUB')):'—';$('ts').textContent=R.g?f2(fromUSD(usd,'STAR'),0):'—';
   $('man').style.display=API_URL?'none':'block';
-  const l=$('gl');l.innerHTML='';if(!G.length){l.innerHTML='<div class="lbl" style="padding:12px 0">'+(API_URL?'NFT-подарков не найдено':'Подарков пока нет')+'</div>';return}
-  G.forEach((g,i)=>{const d=document.createElement('div');d.className='gift';const n=document.createElement('span'),r=document.createElement('span');
-    n.textContent='🎁 '+g.n+((g.c||1)>1?' ×'+g.c:'');const b=document.createElement('b');b.textContent=pr(g)>0?(Math.round(pr(g)*(g.c||1)*100)/100)+' GRAM':'цена неизвестна';r.appendChild(b);
+  const l=$('gl');l.innerHTML='';if(!G.length){l.innerHTML='<div class="lbl" style="padding:12px 0">'+(API_URL?'Подарков не найдено':'Подарков пока нет')+'</div>';return}
+  G.forEach((g,i)=>{const d=document.createElement('div');d.className='gift';d.style.flexWrap='wrap';
+    const n=document.createElement('span'),r=document.createElement('span'),k=gk(g);
+    n.textContent='🎁 '+g.n+(g.m?' · '+g.m:'')+((g.c||1)>1?' ×'+g.c:'');
+    const sm=document.createElement('small');sm.textContent=O[k]>0?'цена модели (вручную): '+f2(O[k])+' GRAM за шт.':(g.m&&g.p!=null?'цена коллекции (минимальная): '+f2(g.p)+' GRAM за шт.':'');if(sm.textContent)n.appendChild(sm);
+    const b=document.createElement('b');b.textContent=pr(g)>0?f2(pr(g)*(g.c||1))+' GRAM':'цена неизвестна';r.appendChild(b);
+    const pe=document.createElement('button');pe.className='pen';pe.textContent='✎';pe.onclick=()=>{editing=editing===k?null:k;renderGifts()};r.appendChild(pe);
     if(!auto){const x=document.createElement('button');x.className='x';x.textContent='✕';x.onclick=()=>{G.splice(i,1);save();renderGifts()};r.appendChild(x)}
-    d.append(n,r);l.appendChild(d)})}
+    d.append(n,r);
+    if(editing===k){const e=document.createElement('div');e.className='ed';const inp=document.createElement('input');inp.type='text';inp.inputMode='decimal';inp.placeholder='Цена этой модели, GRAM за шт.';inp.value=O[k]>0?O[k]:'';
+      const ok=document.createElement('button');ok.textContent='OK';ok.onclick=()=>{const v=num(inp.value);if(v>0)O[k]=v;else delete O[k];store.set('mo',JSON.stringify(O));editing=null;renderGifts()};
+      const rs=document.createElement('button');rs.textContent='Сброс';rs.onclick=()=>{delete O[k];store.set('mo',JSON.stringify(O));editing=null;renderGifts()};
+      e.append(inp,ok,rs);d.appendChild(e)}
+    l.appendChild(d)})}
 
 $('ga').onclick=()=>{const n=$('gn').value.trim(),p=num($('gp').value);
   if(!n||!(p>0)){buzz('error');shk($('ga'));return}
@@ -206,24 +234,46 @@ $('ga').onclick=()=>{const n=$('gn').value.trim(),p=num($('gp').value);
 async function loadAuto(){
   if(!API_URL)return;const st=$('astat');st.innerHTML='<span class="spin">⏳</span> Смотрю ваш профиль…';
   try{const r=await fetch(API_URL+'/api/gifts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({initData:tg?tg.initData:''})});
-    if(!r.ok)throw 0;const j=await r.json();G=(j.items||[]).filter(x=>x.stars==null).map(x=>({n:x.name,p:x.gram,s:x.stars,c:x.count}));auto=true;
+    if(!r.ok)throw 0;const j=await r.json();G=(j.items||[]).map(x=>({n:x.name,m:x.model,p:x.gram,s:x.stars,c:x.count}));auto=true;
     st.textContent='🎁 Найдено в профиле: '+G.reduce((a,g)=>a+(g.c||1),0);buzz('success')}
   catch(e){st.textContent='⚠️ Не удалось загрузить подарки с сервера'}
   renderGifts()}
-$('rf').onclick=()=>{auto=false;loadAuto()};
+$('rf').onclick=()=>{auto=false;loadAuto();loadRate()};
 
+/* ---- Расчёты ---- */
+let cvc='GRAM';
+function renderCalc(){
+  const box=$('cvc');box.innerHTML='';CUR.forEach(([c,l])=>{const b=document.createElement('button');b.className='chip'+(c===cvc?' on':'');b.textContent=l;b.onclick=()=>{cvc=c;renderCalc()};box.appendChild(b)});
+  const out=$('cvr');out.innerHTML='';const v=num($('cv').value);
+  if(!rok()){out.innerHTML='<div class="lbl" style="padding:10px 0">Курсы не загрузились — нажмите ↻ на вкладке «Имущество»</div>'}
+  else if(v>=0){const u=toUSD(v,cvc);CUR.filter(([c])=>c!==cvc).forEach(([c])=>out.appendChild(row('= ',show(fromUSD(u,c),c))))}
+  const f=$('fc');f.innerHTML='';[5,10,15,20].forEach(p=>{const b=document.createElement('button');b.className='chip'+(num($('fp').value)===p?' on':'');b.textContent=p+'%';b.onclick=()=>{$('fp').value=p;renderCalc()};f.appendChild(b)});
+  const fr=$('fr');fr.innerHTML='';const a=num($('fa').value),p=num($('fp').value);
+  if(a>0&&p>=0&&p<100){const fee=a*p/100,net=a-fee;fr.appendChild(row('Комиссия '+p+'%','− '+show(fee,'GRAM')+(R.g?' (≈ $'+f2(fee*R.g)+')':''),'neg'));
+    fr.appendChild(row('Вы получите',show(net,'GRAM'),'pos'));
+    if(rok()){const u=net*R.g;['USD','BYN','RUB','STAR'].forEach(c=>fr.appendChild(row('≈ ',show(fromUSD(u,c),c),'pos')))}}}
+['cv','fa','fp'].forEach(id=>$(id).addEventListener('input',renderCalc));
+
+async function jget(u){const r=await fetch(u);if(!r.ok)throw 0;return r.json()}
 async function loadRate(){
-  try{const r=await fetch('https://api.coingecko.com/api/v3/simple/price?ids=the-open-network&vs_currencies=usd,byn,rub');
-    const j=(await r.json())['the-open-network'];R={usd:j.usd,byn:j.byn||0,rub:j.rub||0,t:Date.now()};store.set('rt',JSON.stringify(R))}catch(e){}
-  if(R.usd){const d=new Date(R.t||Date.now());$('rate').textContent='1 GRAM ≈ $'+R.usd.toFixed(2)+(R.byn?' ≈ '+R.byn.toFixed(2)+' р':'')+' · 1 ⭐ ≈ $0.013 · на '+d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})+', приблизительно'}
+  let g=0,byn=0,rub=0;
+  try{g=(await jget('https://api.coingecko.com/api/v3/simple/price?ids=the-open-network&vs_currencies=usd'))['the-open-network'].usd}catch(e){}
+  if(!g)try{g=+(await jget('https://api.binance.com/api/v3/ticker/price?symbol=TONUSDT')).price}catch(e){}
+  if(!g)try{g=(await jget('https://atlannn.github.io/telegram-gifts-floor-price/api/v1/latest.json')).rate.usd}catch(e){}
+  try{const x=(await jget('https://open.er-api.com/v6/latest/USD')).rates;byn=x.BYN;rub=x.RUB}catch(e){}
+  if(!byn)try{const x=await jget('https://api.nbrb.by/exrates/rates/431');byn=x.Cur_OfficialRate/x.Cur_Scale}catch(e){}
+  if(!rub)try{const x=await jget('https://www.cbr-xml-daily.ru/daily_json.js');rub=x.Valute.USD.Value}catch(e){}
+  if(g||byn||rub){R={g:g||R.g,byn:byn||R.byn,rub:rub||R.rub,t:Date.now()};store.set('rt',JSON.stringify(R))}
+  if(R.g){const d=new Date(R.t||Date.now());$('rate').textContent='1 GRAM ≈ $'+R.g.toFixed(2)+(rok()?' ≈ '+f2(R.g*R.byn)+' BYN ≈ '+f2(R.g*R.rub)+' ₽':'')+' · 1 ⭐ ≈ $'+STAR+' · на '+d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})+', приблизительно'}
   else $('rate').textContent='Не удалось получить курс — проверьте интернет';
-  renderGifts()}
+  renderGifts();renderCalc()}
 
 (async()=>{
   try{const a=await store.get('pb');if(a)S=Object.assign(S,JSON.parse(a))}catch(e){}
   try{const a=await store.get('gf');if(a)G=JSON.parse(a)}catch(e){}
-  try{const a=await store.get('rt');if(a)R=JSON.parse(a)}catch(e){}
-  chips();renderBank();loadRate();setInterval(loadRate,300000);if(API_URL)loadAuto()})();
+  try{const a=await store.get('rt');if(a){const x=JSON.parse(a);if(x.g)R=x}}catch(e){}
+  try{const a=await store.get('mo');if(a)O=JSON.parse(a)}catch(e){}
+  chips();renderBank();renderCalc();loadRate();setInterval(loadRate,300000);if(API_URL)loadAuto()})();
 </script>
 </body>
 </html>
