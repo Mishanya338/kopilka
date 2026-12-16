@@ -191,7 +191,6 @@ select option{background:#0c1230;color:#fff}select:disabled{opacity:.45}
     <div class="card tile"><span>Кошелёк</span><b id="t2">—</b><span id="t2s"></span></div>
   </div>
   <div class="card"><div class="rowh"><div class="lbl">Самые ценные подарки</div><button class="lnk" data-go="1">Все →</button></div><div id="top3"></div></div>
-  <div class="card"><div class="lbl">Слежка за флорами</div><div id="wls"></div></div>
   <div class="card" id="wcard">
     <div class="lbl">Мой кошелёк GRAM</div>
     <div id="wbind"><input id="wi" class="sml mt" type="text" placeholder="Адрес кошелька (UQ… или EQ…)"><button class="go mt" id="wgo">Привязать</button></div>
@@ -234,7 +233,6 @@ select option{background:#0c1230;color:#fff}select:disabled{opacity:.45}
     <div class="msg" id="mmsg"></div>
     <button class="ref mt" id="mdiag">Диагностика</button>
   </div>
-  <div class="card"><div class="lbl">Флоры коллекций</div><input id="fs" class="sml mt" type="text" placeholder="Поиск коллекции"><div id="flr" class="mt"></div><div class="sm">Нажмите ☆, чтобы следить: на главной появится цель, и приложение отметит, когда флор упадёт до неё.</div></div>
   <div class="card">
     <div class="chips" id="msort" style="margin-top:0"><button class="chip on" data-s="asc">Сначала дешёвые</button><button class="chip" data-s="desc">Сначала дорогие</button><button class="chip" data-s="new">Новые</button></div>
     <div id="mres"><div class="lbl pad">Здесь появятся лоты</div></div>
@@ -242,6 +240,11 @@ select option{background:#0c1230;color:#fff}select:disabled{opacity:.45}
 </section>
 
 <section class="page" id="p3">
+  <div class="card">
+    <div class="lbl">Конвертер валют</div>
+    <input id="cv" class="mt" type="text" inputmode="decimal" placeholder="Сколько? например 100">
+    <div class="chips" id="cvc"></div><div id="cvr"></div>
+  </div>
   <div class="card">
     <div class="lbl">Продажа подарка</div>
     <div class="lbl" style="margin-bottom:8px">Продам за (GRAM)</div>
@@ -262,11 +265,6 @@ select option{background:#0c1230;color:#fff}select:disabled{opacity:.45}
     <div class="sm" id="jm">Комиссия берётся с маркета, выбранного выше.</div>
     <button class="go mt" id="jadd">Записать сделку</button>
     <div id="jl" class="mt"></div>
-  </div>
-  <div class="card">
-    <div class="lbl">Конвертер валют</div>
-    <input id="cv" class="mt" type="text" inputmode="decimal" placeholder="Сколько? например 100">
-    <div class="chips" id="cvc"></div><div id="cvr"></div>
   </div>
 </section>
 
@@ -587,7 +585,7 @@ function mkRender(){const res=$('mres');if(!MK.items.length&&!MK.searched&&!$('m
 
 /* ---------- Расчёты ---------- */
 const MKS=[{id:'portals',n:'Portals',f:5,c:'#2a6bff'},{id:'mrkt',n:'MRKT',f:5,c:'#8a4dff'},{id:'tg',n:'ТГ Маркет',f:2,c:'#1d9bd8'},{id:'tgs',n:'ТГ Маркет ⭐',f:20,c:'#ffb020',st:1}];
-let CM='portals';const CMODE='sell',CED=false,cvc='GRAM';
+let CM='portals',CED=false,cvc='GRAM';const CMODE='sell';
 const feeOf=m=>FE[m.id]!=null?FE[m.id]:m.f;
 function renderCalc(){
   const fq=$('fq');fq.replaceChildren();[5,10,25,50,100,250].forEach(v=>fq.append(h('button',{class:'chip',onclick:()=>{$('fa').value=v;renderCalc()}},String(v))));
@@ -619,25 +617,7 @@ function renderCalc2(){
 ['fa','fb','cv'].forEach(id=>$(id).addEventListener('input',renderCalc2Wrap));
 function renderCalc2Wrap(e){if(e.target.id==='cv')renderCalc();else renderCalc2()}
 
-/* ---------- Флоры и слежка ---------- */
-let FLS=[],WL=[];
-const fname=f=>(GI.find(g=>slugOf(g.name)===f.s)||{}).name||f.n;
-async function loadFloors(){try{const j=await api('/api/floors',{});FLS=j.items||[];renderFloors();renderWatch(true)}catch(e){}}
-function renderFloors(){const q=slugOf($('fs').value),box=$('flr');box.replaceChildren();
-  if(!FLS.length){box.append(h('div',{class:'lbl pad'},'Загружаю флоры…'));return}
-  FLS.filter(f=>!q||f.s.includes(q)||slugOf(fname(f)).includes(q)).slice(0,25).forEach(f=>{const on=WL.some(w=>w.s===f.s);
-    box.append(h('div',{class:'row'},h('span',null,fname(f),h('small',null,R.g?'≈ $'+f2(f.g*R.g):'')),h('b',null,fg(f.g)+' GRAM'),
-      h('button',{class:'ref',style:'padding:6px 10px',onclick:()=>{if(on)WL=WL.filter(w=>w.s!==f.s);else WL.push({s:f.s,n:fname(f),t:Math.round(f.g*95)/100});store.set('wl',JSON.stringify(WL));renderFloors();renderWatch();tick()}},on?'★':'☆')))})}
-$('fs').oninput=renderFloors;
-function renderWatch(alert){const box=$('wls');box.replaceChildren();
-  if(!WL.length){box.append(h('div',{class:'sm',style:'margin:8px 0 0'},'Пока никого не отслеживаете. Добавьте коллекцию звёздочкой во вкладке «Маркет».'));return}
-  const hit=[];
-  WL.forEach(w=>{const f=FLS.find(x=>x.s===w.s),cur=f?f.g:null,ok=cur!=null&&cur<=w.t;if(ok)hit.push(w.n);
-    const i=h('input',{class:'sml',style:'width:92px;flex:none;padding:8px 10px',type:'text',inputmode:'decimal',value:w.t});
-    i.oninput=()=>{const v=num(i.value);if(v>=0){w.t=v;store.set('wl',JSON.stringify(WL))}};i.onchange=()=>renderWatch();
-    box.append(h('div',{class:'row'},h('span',null,w.n,h('small',{class:ok?'pos':''},(ok?'🔔 цель достигнута · ':'')+'сейчас '+(cur==null?'—':fg(cur)+' GRAM')+' · цель ≤')),i,
-      h('button',{class:'x',style:'background:none;border:0;color:#fff;opacity:.45;font-size:16px',onclick:()=>{WL=WL.filter(x=>x!==w);store.set('wl',JSON.stringify(WL));renderWatch();renderFloors()}},'✕')))});
-  if(alert&&hit.length){toast('🔔 Флор достиг цели: '+hit.slice(0,3).join(', '));buzz('success')}}
+
 $('gcopy').onclick=async()=>{const L=GI.slice().sort((a,b)=>worth(b)-worth(a)).map(g=>'• '+g.name+(g.model?' · '+g.model:'')+(g.bd?' · '+g.bd:'')+(g.num?' #'+g.num:'')+((g.count||1)>1?' ×'+g.count:'')+' — '+fg(worth(g))+' GRAM');
   const t='Мои подарки\n'+L.join('\n')+'\nИтого: '+fg(giftsTotal())+' GRAM'+(R.g?' ≈ $'+f2(giftsTotal()*R.g):'');
   try{await navigator.clipboard.writeText(t)}catch(e){const a=h('textarea');a.value=t;document.body.append(a);a.select();try{document.execCommand('copy')}catch(x){}a.remove()}toast('Отчёт скопирован')};
@@ -707,10 +687,10 @@ async function loadRate(){let g=0,byn=0,rub=0;
   await ld('pb',a=>{S=Object.assign(S,JSON.parse(a))});
   await ld('wa',a=>{if(addrOk(a))WA=a});
   await ld('rt',a=>{const x=JSON.parse(a);if(x.g)R=x});
-  await ld('pp',a=>{PP=JSON.parse(a)||{}});await ld('fe',a=>{FE=JSON.parse(a)||{}});await ld('hs',a=>{HS=JSON.parse(a)||[]});await ld('fl',a=>{FL=JSON.parse(a)||[]});await ld('wl',a=>{WL=JSON.parse(a)||[]});
+  await ld('pp',a=>{PP=JSON.parse(a)||{}});await ld('fe',a=>{FE=JSON.parse(a)||{}});await ld('hs',a=>{HS=JSON.parse(a)||[]});await ld('fl',a=>{FL=JSON.parse(a)||[]});
   await ld('snow',a=>window.snowInit(a!=='0'));
   try{const a=lget('gc');if(a)GI=JSON.parse(a);const b=lget('bdc');if(b)BD=JSON.parse(b)}catch(e){}
-  chips();renderBank();renderCalc();renderJournal();renderWatch();renderFloors();renderGifts();loadFloors();loadRate();loadWallet();loadGifts();setInterval(loadRate,300000)})();
+  chips();renderBank();renderCalc();renderJournal();renderGifts();loadRate();loadWallet();loadGifts();setInterval(loadRate,300000)})();
 </script>
 </body>
 </html>
